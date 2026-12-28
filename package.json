@@ -40,10 +40,10 @@
   "author": "Payton McIntosh <pmcintosh@df12.net>",
   "dependencies": {
     "commander": "^15.1.0",
-    "playwright": "^1.65.1"
+    "playwright": "^1.66.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.2",
-    "@types/bun": "^1.4.5"
+    "@types/bun": "^1.5.0"
   }
 }

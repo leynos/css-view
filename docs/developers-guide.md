@@ -91,7 +91,8 @@ bunx tsc --noEmit 2>&1 | tee /tmp/typecheck-css-view-$(git branch --show).out
 `make lint` runs Biome, `yamllint --strict` over every tracked YAML file and
 `actionlint` over the workflows. Put yamllint 1.38.0
 (`uv tool install 'yamllint==1.38.0'`) and actionlint 1.7.12 on `PATH`; CI
-installs them with the shared `install-yaml-lint` action.
+installs them with the shared `install-yaml-lint` action. Install ShellCheck
+too: without it actionlint skips the `run:` scripts.
 
 Use `bun run fmt` when Biome reports formatting differences:
 

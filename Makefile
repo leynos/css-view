@@ -1,4 +1,4 @@
-.PHONY: fmt check-fmt markdownlint spelling
+.PHONY: fmt check-fmt lint markdownlint spelling yamllint actionlint
 
 UV ?= uv
 TYPOS_CONFIG_BUILDER_VERSION ?= v0.1.4
@@ -28,3 +28,18 @@ markdownlint:
 
 spelling: ## Enforce en-GB-oxendict spelling
 	$(TYPOS_CONFIG_BUILDER) gate --repository .
+
+lint: yamllint actionlint ## Run every linter
+	bun run lint
+
+YAMLLINT ?= yamllint
+ACTIONLINT ?= actionlint
+
+# yamllint reads `.yamllint.yml`, which extends `.yamllint-estate.yml`, and
+# resolves that path against the working directory, so it runs from the root.
+yamllint: ## Lint every tracked YAML file strictly
+	git ls-files --cached -- '*.yml' '*.yaml' >/dev/null
+	git ls-files -z '*.yml' '*.yaml' | xargs -0 -r $(YAMLLINT) --strict --
+
+actionlint: ## Lint the GitHub Actions workflows, including their shell scripts
+	$(ACTIONLINT)

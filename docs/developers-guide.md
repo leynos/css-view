@@ -82,11 +82,16 @@ only when the changed output is part of the intended behaviour.
 Run gates sequentially and log output through `tee`:
 
 ```bash
-bun run lint 2>&1 | tee /tmp/lint-css-view-$(git branch --show).out
+make lint 2>&1 | tee /tmp/lint-css-view-$(git branch --show).out
 bun run spelling 2>&1 | tee /tmp/spelling-css-view-$(git branch --show).out
 bun run test 2>&1 | tee /tmp/test-css-view-$(git branch --show).out
 bunx tsc --noEmit 2>&1 | tee /tmp/typecheck-css-view-$(git branch --show).out
 ```
+
+`make lint` runs Biome, `yamllint --strict` over every tracked YAML file and
+`actionlint` over the workflows. Put yamllint 1.38.0
+(`uv tool install 'yamllint==1.38.0'`) and actionlint 1.7.12 on `PATH`; CI
+installs them with the shared `install-yaml-lint` action.
 
 Use `bun run fmt` when Biome reports formatting differences:
 
